@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.awwwards.com)",
+      "WebSearch",
+      "WebFetch(domain:crypton.trading)",
+      "Bash(open \"/Users/apple/3d website testing/index.html\")",
+      "WebFetch(domain:smarttradehq-payment.netlify.app)",
+      "Bash(netlify --version)",
+      "Bash(gh --version)",
+      "Bash(vercel --version)",
+      "Bash(git --version)",
+      "WebFetch(domain:dribbble.com)"
+    ]
+  }
+}

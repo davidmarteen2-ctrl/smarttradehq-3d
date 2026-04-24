@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTradeHQ — Trade Smarter. Profit Consistently.</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════
+   SMARTTRADEHQ — Quantum-tier 3D Trading Landing Page
+   Inspired by: Alex Bender / FANCY Quantum Trading
+   Tenbin Labs scroll storytelling · Katana cinematic type
+═══════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg:        #02000d;
+  --bg2:       #04011a;
+  --gold:      #f5a623;
+  --gold2:     #fbbf24;
+  --gold-dim:  rgba(245,166,35,0.12);
+  --gold-glow: rgba(245,166,35,0.35);
+  --blue:      #0ea5e9;
+  --blue2:     #38bdf8;
+  --blue-dim:  rgba(14,165,233,0.1);
+  --blue-glow: rgba(14,165,233,0.3);
+  --green:     #34d399;
+  --red:       #f87171;
+  --white:     #f0f4ff;
+  --muted:     #475569;
+  --muted2:    #7c8db5;
+  --border:    rgba(255,255,255,0.06);
+  --border-g:  rgba(245,166,35,0.2);
+  --border-b:  rgba(14,165,233,0.2);
+  --glass:     rgba(255,255,255,0.03);
+  --glass2:    rgba(255,255,255,0.055);
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Depth noise */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.25;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Cosmic radial background */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(14,165,233,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(245,166,35,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(99,102,241,0.06) 0%, transparent 60%);
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--gold), var(--blue)); border-radius: 4px; }
+::selection { background: rgba(245,166,35,0.3); }
+
+/* ── TYPOGRAPHY ── */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 0.95;
+}
+.t-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+.grad-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, #fff7ed 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.grad-blue {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.grad-full {
+  background: linear-gradient(135deg, var(--gold), var(--gold2), var(--blue2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.outline-text {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(245,166,35,0.5);
+}
+
+/* ── BUTTONS ── */
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: linear-gradient(135deg, var(--gold), #e8920f);
+  color: #000; font-family: var(--font-display); font-weight: 700;
+  font-size: 0.88rem; letter-spacing: 0.5px;
+  padding: 0.85rem 2rem; border-radius: 6px; border: none;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 0 40px rgba(245,166,35,0.3), 0 4px 20px rgba(0,0,0,0.5);
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; overflow: hidden;
+}
+.btn-gold::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-gold:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 60px rgba(245,166,35,0.5), 0 8px 30px rgba(0,0,0,0.5); }
+.btn-gold:hover::before { opacity: 1; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--glass); color: var(--white);
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 0.88rem; letter-spacing: 0.3px;
+  padding: 0.85rem 2rem; border-radius: 6px;
+  border: 1px solid var(--border-b);
+  cursor: pointer; text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s;
+}
+.btn-ghost:hover { background: var(--blue-dim); border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 0 30px rgba(14,165,233,0.2); }
+
+/* ── GLASS CARD ── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  position: relative;
+}
+.glass::before {
+  content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  border-radius: 50%;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(2,0,13,0.5);
+  backdrop-filter: blur(30px) saturate(150%);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s;
+}
+nav.scrolled { background: rgba(2,0,13,0.92); box-shadow: 0 8px 60px rgba(0,0,0,0.6); }
+
+.nav-logo {
+  display: flex; align-items: center; gap: 0.6rem;
+  text-decoration: none; font-family: var(--font-display);
+  font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px;
+}
+.nav-logo-mark {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold), #e8920f);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(245,166,35,0.4);
+}
+
+.nav-pill {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2);
+  padding: 0.3rem 0.8rem; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 700; color: var(--green); letter-spacing: 0.5px;
+}
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: livepulse 1.8s infinite; }
+@keyframes livepulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.6)} }
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--muted2); text-decoration: none; font-size: 0.83rem;
+  font-weight: 500; transition: color 0.2s; letter-spacing: 0.3px;
+}
+.nav-links a:hover { color: var(--white); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 22px; height: 1.5px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  position: relative; height: 100vh; min-height: 700px;
+  display: flex; align-items: center; overflow: hidden;
+}
+#hero-canvas {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%;
+}
+
+/* Vignette */
+#hero::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 100% at 50% 50%, transparent 40%, rgba(2,0,13,0.7) 100%),
+    linear-gradient(to bottom, rgba(2,0,13,0.3) 0%, transparent 20%, transparent 70%, rgba(2,0,13,0.9) 100%);
+}
+
+.hero-content {
+  position: relative; z-index: 5;
+  width: 100%; max-width: 1300px; margin: 0 auto; padding: 0 5%;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;
+  padding-top: 64px;
+}
+
+.hero-left {}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem 1rem; border-radius: 100px;
+  background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.2);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 800; line-height: 0.95; letter-spacing: -3px;
+  margin-bottom: 1.8rem;
+}
+
+.hero-sub {
+  font-size: 1.05rem; color: var(--muted2); font-weight: 400;
+  line-height: 1.75; max-width: 480px; margin-bottom: 2.5rem;
+}
+
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+
+.hero-trust {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.ht-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted2); }
+.ht-icon { color: var(--green); }
+
+/* Hero right — data cards floating */
+.hero-right {
+  position: relative; height: 500px;
+  display: none; /* shown on desktop via JS-like approach */
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+  animation: scrollhint 2s ease-in-out infinite;
+}
+.scroll-hint-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+@keyframes scrollhint { 0%,100%{opacity:0.4;transform:translateX(-50%) translateY(0)} 50%{opacity:1;transform:translateX(-50%) translateY(8px)} }
+
+/* ── STATS STRIP ── */
+#stats {
+  position: relative; z-index: 10;
+  background: rgba(4,1,26,0.95);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+.stats-row {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  max-width: 100%;
+}
+.stat-cell {
+  padding: 2.8rem 3rem;
+  border-right: 1px solid var(--border);
+  position: relative; overflow: hidden;
+  transition: background 0.4s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--blue));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.stat-cell:hover { background: rgba(245,166,35,0.03); }
+.stat-cell:hover::after { transform: scaleX(1); }
+.stat-pre { font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800; letter-spacing: -1px; line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-num.g { background: linear-gradient(135deg, var(--gold), var(--gold2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-num.w { color: var(--white); }
+.stat-label { color: var(--muted2); font-size: 0.8rem; font-weight: 500; }
+
+/* ── SECTION BASE ── */
+section { padding: 7rem 5%; position: relative; z-index: 5; }
+.section-wrap { max-width: 1200px; margin: 0 auto; }
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.35rem 1rem; border-radius: 100px;
+  background: rgba(245,166,35,0.07); border: 1px solid var(--border-g);
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem; backdrop-filter: blur(8px);
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 800;
+  letter-spacing: -2px; line-height: 1.0; margin-bottom: 1rem;
+}
+.sec-sub { color: var(--muted2); font-size: 0.98rem; max-width: 500px; line-height: 1.75; }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ── HOW IT WORKS ── */
+#how { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1.5rem; position: relative; margin-top: 4rem;
+}
+.steps-grid::before {
+  content: ''; position: absolute;
+  top: 44px; left: calc(12.5% + 24px); right: calc(12.5% + 24px);
+  height: 1px; background: var(--border); z-index: 0;
+}
+.steps-grid::after {
+  content: ''; position: absolute;
+  top: 44px; left: calc(12.5% + 24px); right: calc(12.5% + 24px);
+  height: 1px; z-index: 1;
+  background: linear-gradient(90deg, var(--gold), var(--blue));
+  box-shadow: 0 0 12px var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 2s cubic-bezier(0.16,1,0.3,1);
+}
+.steps-grid.lit::after { transform: scaleX(1); }
+
+.step-card {
+  text-align: center; padding: 0 0.5rem; position: relative; z-index: 2;
+}
+.step-orb {
+  width: 88px; height: 88px; border-radius: 50%;
+  margin: 0 auto 1.8rem;
+  background: rgba(4,1,26,0.9);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; position: relative;
+  transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+.step-orb::before {
+  content: attr(data-n);
+  position: absolute; top: -10px; right: -10px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--gold); color: #000;
+  font-size: 0.68rem; font-weight: 900; font-family: var(--font-display);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 15px rgba(245,166,35,0.6);
+}
+.step-card.lit .step-orb {
+  border-color: var(--gold);
+  box-shadow: 0 0 50px rgba(245,166,35,0.25), inset 0 0 30px rgba(245,166,35,0.05);
+}
+.step-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; }
+.step-desc { color: var(--muted2); font-size: 0.82rem; line-height: 1.65; }
+
+/* ── LIVE TRADE FEED ── */
+#live {
+  background: var(--bg2);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.live-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem;
+}
+.live-badge {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2);
+  padding: 0.4rem 1rem; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 800; color: var(--green); letter-spacing: 1px; text-transform: uppercase;
+}
+.terminal {
+  background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; backdrop-filter: blur(20px);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.2rem;
+  background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border);
+}
+.term-dot { width: 10px; height: 10px; border-radius: 50%; }
+.term-dot:nth-child(1) { background: #ff5f57; }
+.term-dot:nth-child(2) { background: #febc2e; }
+.term-dot:nth-child(3) { background: #28c840; }
+.term-title { margin-left: 0.5rem; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.5px; }
+
+.feed-table { width: 100%; }
+.feed-head {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 0.8fr 0.8fr 0.8fr 0.8fr 1fr;
+  padding: 0.7rem 1.5rem;
+  background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+}
+.feed-body { max-height: 340px; overflow: hidden; position: relative; }
+.feed-body::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(to top, rgba(4,1,26,0.95), transparent);
+  pointer-events: none; z-index: 2;
+}
+.feed-row {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 0.8fr 0.8fr 0.8fr 0.8fr 1fr;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 0.8rem; align-items: center;
+  transition: background 0.3s;
+  animation: feedin 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.feed-row:hover { background: rgba(245,166,35,0.03); }
+@keyframes feedin {
+  from { opacity: 0; transform: translateX(-20px); background: rgba(245,166,35,0.06); }
+  to   { opacity: 1; transform: translateX(0);     background: transparent; }
+}
+.feed-pair { font-weight: 800; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.5px; }
+.feed-dir {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.72rem; font-weight: 800;
+}
+.feed-dir.buy  { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+.feed-dir.sell { background: rgba(248,113,113,0.1);  color: var(--red);   border: 1px solid rgba(248,113,113,0.25); }
+.feed-profit.pos { color: var(--green); font-weight: 700; }
+.feed-profit.neg { color: var(--red); font-weight: 700; }
+.feed-status {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.7rem; font-weight: 700; color: var(--muted2); letter-spacing: 0.5px;
+}
+.feed-status-dot { width: 5px; height: 5px; border-radius: 50%; }
+.open .feed-status-dot { background: var(--gold); box-shadow: 0 0 6px var(--gold); animation: livepulse 1.5s infinite; }
+.closed .feed-status-dot { background: var(--muted); }
+.feed-time { color: var(--muted); font-size: 0.72rem; font-family: 'Courier New', monospace; }
+
+/* Stats under feed */
+.feed-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid var(--border);
+}
+.fs-cell {
+  padding: 1.2rem 1.5rem;
+  border-right: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.fs-cell:last-child { border-right: none; }
+.fs-label { font-size: 0.72rem; color: var(--muted2); font-weight: 600; letter-spacing: 0.5px; }
+.fs-val { font-family: var(--font-display); font-weight: 800; font-size: 1rem; }
+.fs-val.g { color: var(--green); }
+.fs-val.gold { color: var(--gold); }
+
+/* ── REGISTRATION ── */
+#register { background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%); }
+.reg-wrap { max-width: 680px; margin: 0 auto; }
+
+/* Step indicator */
+.si-outer { display: flex; align-items: center; justify-content: center; margin-bottom: 3rem; gap: 0; }
+.si-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.si-circle {
+  width: 48px; height: 48px; border-radius: 50%; z-index: 1; position: relative;
+  border: 1px solid var(--border); background: rgba(4,1,26,0.8);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; color: var(--muted2);
+  transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.si-item.active .si-circle {
+  border-color: var(--gold); color: #000;
+  background: var(--gold);
+  box-shadow: 0 0 30px rgba(245,166,35,0.5);
+}
+.si-item.done .si-circle {
+  border-color: var(--green); color: var(--green);
+  background: rgba(52,211,153,0.1);
+}
+.si-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; white-space: nowrap; text-transform: uppercase; }
+.si-item.active .si-label { color: var(--gold); }
+.si-connector {
+  flex: 1; height: 1px; background: var(--border); min-width: 60px;
+  transition: background 0.5s; margin-bottom: 1.2rem;
+}
+.si-connector.done { background: linear-gradient(90deg, var(--green), var(--gold)); box-shadow: 0 0 8px rgba(52,211,153,0.3); }
+
+/* Form */
+.form-shell {
+  background: var(--glass); backdrop-filter: blur(24px);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 2.8rem; position: relative; overflow: hidden;
+}
+.form-shell::before {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--blue2), transparent);
+}
+
+.f-step { display: none; }
+.f-step.on { display: block; }
+.f-step-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.3rem; }
+.f-step-sub { color: var(--muted2); font-size: 0.82rem; margin-bottom: 2rem; }
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.f-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.f-label { font-size: 0.72rem; font-weight: 700; color: var(--muted2); letter-spacing: 0.8px; text-transform: uppercase; }
+.f-input {
+  width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.9rem 1.1rem; color: var(--white);
+  font-size: 0.88rem; font-family: var(--font-body); outline: none;
+  transition: all 0.3s; backdrop-filter: blur(8px);
+}
+.f-input:focus { border-color: var(--gold); background: rgba(245,166,35,0.05); box-shadow: 0 0 0 3px rgba(245,166,35,0.1); }
+.f-input::placeholder { color: #2d3a55; }
+select.f-input option { background: #04011a; color: var(--white); }
+
+/* Payment box */
+.pay-shell {
+  border-radius: 14px; padding: 2rem; margin-bottom: 1.5rem;
+  background: rgba(245,166,35,0.05); border: 1px solid rgba(245,166,35,0.15);
+  position: relative; overflow: hidden;
+}
+.pay-shell::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245,166,35,0.7), transparent);
+}
+.pay-amt {
+  font-family: var(--font-display); font-size: 3rem; font-weight: 800;
+  letter-spacing: -2px; line-height: 1; margin-bottom: 0.3rem;
+}
+.pay-sub { color: var(--muted2); font-size: 0.8rem; margin-bottom: 1rem; }
+.pay-network {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;
+  background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.25);
+  color: var(--green); padding: 0.3rem 0.8rem; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+.wallet-lbl { font-size: 0.68rem; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
+.wallet-row { display: flex; align-items: stretch; gap: 0.5rem; }
+.wallet-addr {
+  flex: 1; background: rgba(0,0,0,0.5); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.8rem 1rem;
+  font-family: 'Courier New', monospace; font-size: 0.76rem; color: var(--blue2);
+  word-break: break-all; line-height: 1.5; letter-spacing: 0.3px;
+}
+.copy-btn {
+  flex-shrink: 0; padding: 0.8rem 1rem; border-radius: 8px;
+  background: rgba(245,166,35,0.1); border: 1px solid var(--border-g);
+  color: var(--gold); font-size: 0.78rem; font-weight: 800;
+  cursor: pointer; transition: all 0.3s; font-family: var(--font-body);
+  white-space: nowrap;
+}
+.copy-btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(245,166,35,0.4); }
+.copy-btn.ok { background: rgba(52,211,153,0.15); color: var(--green); border-color: rgba(52,211,153,0.4); }
+.pay-warn {
+  margin-top: 1rem; padding: 0.8rem 1rem;
+  background: rgba(248,113,113,0.06); border: 1px solid rgba(248,113,113,0.2);
+  border-radius: 8px; font-size: 0.75rem; color: #fca5a5; line-height: 1.65;
+}
+
+/* Review */
+.rev-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--border);
+}
+.rev-row:last-child { border-bottom: none; }
+.rev-k { color: var(--muted2); font-size: 0.82rem; }
+.rev-v { font-weight: 700; font-size: 0.88rem; }
+.f-tos {
+  padding: 1rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+  border-radius: 10px; font-size: 0.78rem; color: var(--muted2); line-height: 1.65; margin-bottom: 1.5rem;
+}
+
+/* Form nav */
+.f-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; gap: 1rem; }
+.f-back {
+  background: transparent; border: 1px solid var(--border); color: var(--muted2);
+  padding: 0.85rem 1.6rem; border-radius: 8px; cursor: pointer;
+  font-weight: 600; font-size: 0.88rem; font-family: var(--font-body); transition: all 0.3s;
+}
+.f-back:hover { border-color: var(--gold); color: var(--gold); }
+.f-next {
+  background: linear-gradient(135deg, var(--gold), #e8920f); color: #000;
+  border: none; padding: 0.85rem 2.2rem; border-radius: 8px;
+  cursor: pointer; font-weight: 800; font-size: 0.9rem;
+  font-family: var(--font-display); letter-spacing: 0.3px;
+  box-shadow: 0 4px 24px rgba(245,166,35,0.35);
+  transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.f-next:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 40px rgba(245,166,35,0.55); }
+.f-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.f-err {
+  background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25);
+  color: var(--red); border-radius: 8px; padding: 0.8rem 1rem;
+  font-size: 0.83rem; margin-bottom: 1.2rem; display: none;
+}
+
+/* Success */
+.success-wrap { display: none; }
+.success-wrap.show { display: block; }
+.suc-top { text-align: center; padding: 1.5rem 0 2rem; }
+.suc-icon { font-size: 3rem; margin-bottom: 1rem; }
+.suc-title {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+  letter-spacing: -1px; margin-bottom: 0.5rem;
+}
+.suc-sub { color: var(--muted2); font-size: 0.88rem; line-height: 1.7; }
+.next-steps {
+  background: rgba(245,166,35,0.05); border: 1px solid rgba(245,166,35,0.15);
+  border-radius: 14px; padding: 1.8rem; margin-top: 2rem; position: relative;
+}
+.next-steps::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.next-steps-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.ns-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem; }
+.ns-item:last-child { margin-bottom: 0; }
+.ns-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 900; font-family: var(--font-display);
+}
+.ns-num.gold { background: var(--gold); color: #000; box-shadow: 0 0 15px rgba(245,166,35,0.4); }
+.ns-num.dim  { background: rgba(245,166,35,0.15); color: var(--gold); border: 1px solid rgba(245,166,35,0.3); }
+.ns-num.grn  { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+.ns-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.2rem; }
+.ns-desc { color: var(--muted2); font-size: 0.78rem; line-height: 1.6; }
+.suc-footer {
+  margin-top: 1.5rem; padding: 0.8rem 1rem;
+  background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 0.73rem; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #010009; border-top: 1px solid var(--border);
+  padding: 5rem 5% 2.5rem; position: relative; z-index: 5;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; max-width: 1200px; margin: 0 auto 4rem;
+}
+.footer-logo-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.2rem; }
+.footer-logo-mark {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold), #e8920f);
+  display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  box-shadow: 0 0 20px rgba(245,166,35,0.35);
+}
+.footer-logo-name { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.3px; }
+.footer-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.75; max-width: 300px; margin-bottom: 1.5rem; }
+.socials { display: flex; gap: 0.6rem; }
+.soc {
+  width: 38px; height: 38px; border-radius: 8px;
+  background: var(--glass); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted2); text-decoration: none; font-size: 0.9rem;
+  transition: all 0.3s; backdrop-filter: blur(8px);
+}
+.soc:hover { background: var(--gold-dim); border-color: var(--border-g); color: var(--gold); transform: translateY(-3px); box-shadow: 0 0 20px rgba(245,166,35,0.25); }
+.f-col h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted2); margin-bottom: 1.3rem; }
+.f-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.f-links a { color: var(--muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+.f-links a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap;
+}
+.f-copy { color: var(--muted); font-size: 0.74rem; }
+.f-disclaimer { color: #2a3045; font-size: 0.7rem; max-width: 580px; line-height: 1.65; }
+.f-disclaimer strong { color: rgba(248,113,113,0.7); }
+
+/* ── MOBILE ── */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .stat-cell:nth-child(2) { border-right: none; }
+  .stat-cell:nth-child(3) { border-top: 1px solid var(--border); }
+  .stat-cell:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .feed-head, .feed-row { grid-template-columns: 0.8fr 0.8fr 0.8fr 0.8fr 1fr; }
+  .feed-head span:nth-child(5), .feed-row span:nth-child(5),
+  .feed-head span:nth-child(6), .feed-row span:nth-child(6) { display: none; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 4%; }
+  .nav-links, nav > .btn-gold { display: none; }
+  .hamburger { display: flex; }
+  .mob-nav {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 998;
+    background: rgba(2,0,13,0.97); backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--border); padding: 1.5rem 5%;
+    flex-direction: column; gap: 0;
+  }
+  .mob-nav.open { display: flex; }
+  .mob-nav a {
+    color: var(--muted2); text-decoration: none; font-weight: 600; font-size: 1rem;
+    padding: 0.9rem 0; border-bottom: 1px solid var(--border); transition: color 0.2s;
+  }
+  .mob-nav a:hover { color: var(--gold); }
+  .mob-nav .btn-gold { margin-top: 1rem; text-align: center; justify-content: center; }
+  .steps-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .steps-grid::before, .steps-grid::after { display: none; }
+  .f-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; }
+  section { padding: 5rem 5%; }
+  .hero-h1 { font-size: clamp(2.6rem,8vw,4rem); letter-spacing: -2px; }
+  .feed-head, .feed-row { grid-template-columns: 0.9fr 0.8fr 1fr 1fr; font-size: 0.72rem; }
+  .feed-head span:nth-child(n+3):not(:nth-child(4)):not(:nth-child(5)),
+  .feed-row  span:nth-child(n+3):not(:nth-child(4)):not(:nth-child(5)) { display: none; }
+  .feed-stats { grid-template-columns: 1fr; }
+  .fs-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .si-label { display: none; }
+  .si-connector { min-width: 30px; }
+}
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; }
+  .btn-gold, .btn-ghost { justify-content: center; }
+  .stats-row { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-mark">📈</span>
+    <span class="grad-gold">SmartTrade</span><span style="color:var(--white);">HQ</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">Process</a></li>
+    <li><a href="#live">Live Feed</a></li>
+    <li><a href="#register">Get Started</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1.2rem;">
+    <div class="nav-pill"><span class="live-dot"></span>NY Session Live</div>
+    <a href="#register" class="btn-gold" style="padding:0.6rem 1.4rem;font-size:0.82rem;">Get Started →</a>
+  </div>
+  <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob">
+  <a href="#how"      onclick="mc()">How It Works</a>
+  <a href="#live"     onclick="mc()">Live Trade Feed</a>
+  <a href="#register" onclick="mc()">Register</a>
+  <a href="#register" class="btn-gold" onclick="mc()">Get Started — $400/mo</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow reveal">
+        <span class="live-dot"></span>
+        Professional Forex Account Management
+      </div>
+      <h1 class="hero-h1 reveal" style="transition-delay:0.08s">
+        <span class="outline-text">Trade</span><br>
+        <span class="grad-gold">Smarter.</span><br>
+        <span style="color:var(--white);">Profit.</span>
+      </h1>
+      <p class="hero-sub reveal" style="transition-delay:0.15s">
+        Elite traders manage your MT5 account with institutional precision. You fund it — we grow it. Monthly profits delivered, zero experience needed.
+      </p>
+      <div class="hero-ctas reveal" style="transition-delay:0.2s">
+        <a href="#register" class="btn-gold">Start Earning →</a>
+        <a href="#how" class="btn-ghost">How It Works</a>
+      </div>
+      <div class="hero-trust reveal" style="transition-delay:0.25s">
+        <div class="ht-item"><span class="ht-icon">✓</span> MT5 Platform</div>
+        <div class="ht-item"><span class="ht-icon">✓</span> $2,000 minimum</div>
+        <div class="ht-item"><span class="ht-icon">✓</span> Monthly profits</div>
+        <div class="ht-item"><span class="ht-icon">✓</span> Full transparency</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div id="stats" style="position:relative;z-index:10;">
+  <div class="stats-row">
+    <div class="stat-cell reveal">
+      <div class="stat-pre">This Month</div>
+      <div class="stat-num g" data-target="103" data-suffix="+">0</div>
+      <div class="stat-label">Trades Executed</div>
+    </div>
+    <div class="stat-cell reveal" style="transition-delay:0.07s">
+      <div class="stat-pre">Average</div>
+      <div class="stat-num w" data-target="58.4" data-suffix="%" data-dec="1">0</div>
+      <div class="stat-label">Win Rate</div>
+    </div>
+    <div class="stat-cell reveal" style="transition-delay:0.14s">
+      <div class="stat-pre">Monthly P&amp;L</div>
+      <div class="stat-num g" data-prefix="$" data-target="924" data-suffix="">0</div>
+      <div class="stat-label">Average Return</div>
+    </div>
+    <div class="stat-cell reveal" style="transition-delay:0.21s">
+      <div class="stat-pre">From</div>
+      <div class="stat-num w" data-prefix="$" data-target="2" data-suffix="K">0</div>
+      <div class="stat-label">Minimum Account</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="section-wrap">
+    <div style="max-width:620px;" class="reveal">
+      <div class="sec-eyebrow">Process</div>
+      <h2 class="sec-title">Up &amp; running in<br><span class="grad-gold">four steps.</span></h2>
+      <p class="sec-sub" style="margin-bottom:0;">From registration to first trade in under 48 hours. Simple, secure, fully guided.</p>
+    </div>
+
+    <div class="steps-grid" id="stepsGrid">
+      <div class="step-card reveal">
+        <div class="step-orb" data-n="1">🖊️</div>
+        <div class="step-title">Register &amp; Pay</div>
+        <div class="step-desc">Complete the secure form and pay the $400 monthly fee via USDT TRC20. Takes under 5 minutes.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.1s">
+        <div class="step-orb" data-n="2">🏦</div>
+        <div class="step-title">Fund Your MT5</div>
+        <div class="step-desc">Deposit a minimum $2,000 into your MT5 account at any regulated broker of your choice.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.2s">
+        <div class="step-orb" data-n="3">🔗</div>
+        <div class="step-title">Grant Access</div>
+        <div class="step-desc">Share your MT5 investor password. Trading-only access — no withdrawal permissions, ever.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.3s">
+        <div class="step-orb" data-n="4">💸</div>
+        <div class="step-title">Collect Profits</div>
+        <div class="step-desc">Sit back as our elite traders work your account. Monthly P&L statements to your inbox.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIVE TRADE FEED ── -->
+<section id="live">
+  <div class="section-wrap">
+    <div class="live-header reveal">
+      <div>
+        <div class="sec-eyebrow" style="margin-bottom:0.8rem;">Real Execution</div>
+        <h2 class="sec-title" style="margin-bottom:0.3rem;">Live Trade <span class="grad-blue">Feed.</span></h2>
+        <p class="sec-sub" style="margin-bottom:0;">Every trade executed on client accounts, in real time.</p>
+      </div>
+      <div class="live-badge"><span class="live-dot"></span> Streaming Live</div>
+    </div>
+
+    <div class="terminal reveal" style="transition-delay:0.1s">
+      <div class="terminal-bar">
+        <div class="term-dot"></div>
+        <div class="term-dot"></div>
+        <div class="term-dot"></div>
+        <span class="term-title">SMARTTRADEHQ — EXECUTION LOG v2.1 — MT5 BRIDGE</span>
+      </div>
+
+      <div class="feed-table">
+        <div class="feed-head">
+          <span>Pair</span>
+          <span>Direction</span>
+          <span>Entry</span>
+          <span>Lot Size</span>
+          <span>SL / TP</span>
+          <span>P&amp;L</span>
+          <span>Status</span>
+        </div>
+        <div class="feed-body" id="feedBody"></div>
+      </div>
+
+      <div class="feed-stats">
+        <div class="fs-cell">
+          <div>
+            <div class="fs-label">Session P&amp;L</div>
+            <div class="fs-val g" id="sessionPnl">+$0.00</div>
+          </div>
+          <div style="font-size:1.5rem;opacity:0.3;">📊</div>
+        </div>
+        <div class="fs-cell">
+          <div>
+            <div class="fs-label">Win / Loss Today</div>
+            <div class="fs-val gold" id="winLoss">0W / 0L</div>
+          </div>
+          <div style="font-size:1.5rem;opacity:0.3;">🎯</div>
+        </div>
+        <div class="fs-cell">
+          <div>
+            <div class="fs-label">Open Positions</div>
+            <div class="fs-val" style="color:var(--white);" id="openPos">0 Active</div>
+          </div>
+          <div style="font-size:1.5rem;opacity:0.3;">⚡</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REGISTER ── -->
+<section id="register">
+  <div class="section-wrap">
+    <div style="max-width:680px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:3.5rem;" class="reveal">
+        <div class="sec-eyebrow">Onboarding</div>
+        <h2 class="sec-title">Register your<br><span class="grad-gold">account.</span></h2>
+        <p class="sec-sub" style="margin:0 auto;">Three steps. Under 5 minutes. Your capital starts working from the next session.</p>
+      </div>
+
+      <div class="reg-wrap reveal" style="transition-delay:0.1s">
+        <!-- Step indicators -->
+        <div class="si-outer">
+          <div class="si-item active" id="si1">
+            <div class="si-circle">1</div>
+            <div class="si-label">Details</div>
+          </div>
+          <div class="si-connector" id="sc1"></div>
+          <div class="si-item" id="si2">
+            <div class="si-circle">2</div>
+            <div class="si-label">Payment</div>
+          </div>
+          <div class="si-connector" id="sc2"></div>
+          <div class="si-item" id="si3">
+            <div class="si-circle">3</div>
+            <div class="si-label">Confirm</div>
+          </div>
+        </div>
+
+        <div class="form-shell">
+          <div class="f-err" id="fErr"></div>
+
+          <!-- STEP 1 -->
+          <div class="f-step on" id="fs1">
+            <div class="f-step-title">Tell us about yourself</div>
+            <div class="f-step-sub">All fields required. Your data is encrypted and never shared.</div>
+            <div class="f-grid">
+              <div class="f-group">
+                <label class="f-label">Full Name</label>
+                <input type="text" id="fName" class="f-input" placeholder="John Doe">
+              </div>
+              <div class="f-group">
+                <label class="f-label">Email Address</label>
+                <input type="email" id="fEmail" class="f-input" placeholder="john@email.com">
+              </div>
+            </div>
+            <div class="f-grid">
+              <div class="f-group">
+                <label class="f-label">Phone Number</label>
+                <input type="tel" id="fPhone" class="f-input" placeholder="+1 234 567 8900">
+              </div>
+              <div class="f-group">
+                <label class="f-label">MT5 Account Number</label>
+                <input type="text" id="fMt5" class="f-input" placeholder="12345678">
+              </div>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Country of Residence</label>
+              <select id="fCountry" class="f-input">
+                <option value="">— Select your country —</option>
+                <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cabo Verde</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo (Brazzaville)</option><option>Congo (Kinshasa)</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label">MT5 Account Size (USD)</label>
+              <select id="fSize" class="f-input">
+                <option value="">— Select account size —</option>
+                <option>$2,000 – $4,999</option>
+                <option>$5,000 – $9,999</option>
+                <option>$10,000 – $24,999</option>
+                <option>$25,000 – $49,999</option>
+                <option>$50,000+</option>
+              </select>
+            </div>
+            <div class="f-nav">
+              <div></div>
+              <button class="f-next" onclick="gotoStep(2)">Continue to Payment →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="f-step" id="fs2">
+            <div class="f-step-title">Complete your payment</div>
+            <div class="f-step-sub">Send exactly $400 USDT via TRC20 (Tron) network only. Do not use any other network.</div>
+            <div class="pay-shell">
+              <div class="pay-amt grad-gold">$400 USDT</div>
+              <div class="pay-sub">Monthly management fee — activates your account immediately after verification</div>
+              <div class="pay-network"><span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 6px var(--green);"></span> TRC20 Network (Tron) Only</div>
+              <div class="wallet-lbl">USDT Wallet Address</div>
+              <div class="wallet-row">
+                <div class="wallet-addr" id="wAddr">TAv6bQQSvxsF7ruk26qfNur9Sogofa5tWJ</div>
+                <button class="copy-btn" id="cpyBtn" onclick="cpyWallet()">📋 Copy</button>
+              </div>
+              <div class="pay-warn">⚠️ <strong>Critical:</strong> Only send USDT on TRC20. Sending via ERC20, BEP20, or any other network results in permanent, unrecoverable loss of funds.</div>
+            </div>
+            <div class="f-grid">
+              <div class="f-group">
+                <label class="f-label">Transaction Hash / TxID</label>
+                <input type="text" id="fTx" class="f-input" placeholder="Paste your TRC20 TxID here">
+              </div>
+              <div class="f-group">
+                <label class="f-label">Date of Payment</label>
+                <input type="date" id="fDate" class="f-input">
+              </div>
+            </div>
+            <div class="f-nav">
+              <button class="f-back" onclick="gotoStep(1)">← Back</button>
+              <button class="f-next" onclick="gotoStep(3)">Review Application →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="f-step" id="fs3">
+            <div class="f-step-title">Review &amp; submit</div>
+            <div class="f-step-sub" style="margin-bottom:1.5rem;">Confirm your details below before submitting.</div>
+            <div id="revContent" style="margin-bottom:1.5rem;"></div>
+            <div class="f-tos">By submitting you confirm all information is accurate and you agree to our Terms of Service and Risk Disclosure. Forex trading involves substantial risk. Past performance does not guarantee future results.</div>
+            <div class="f-nav">
+              <button class="f-back" onclick="gotoStep(2)">← Back</button>
+              <button class="f-next" id="subBtn" onclick="submitForm()">🚀 Submit Application</button>
+            </div>
+          </div>
+
+          <!-- SUCCESS -->
+          <div class="success-wrap" id="sucWrap">
+            <div class="suc-top">
+              <div class="suc-icon">🎉</div>
+              <h3 class="suc-title grad-gold">Application Submitted!</h3>
+              <p class="suc-sub">Your registration is in. Our team will contact you within <strong style="color:var(--gold);">24 hours</strong> via email to complete your account linking.</p>
+            </div>
+            <div class="next-steps">
+              <div class="next-steps-label">What Happens Next</div>
+              <div class="ns-item">
+                <div class="ns-num gold">1</div>
+                <div><div class="ns-title">USDT Payment Verification</div><div class="ns-desc">We verify your $400 USDT TRC20 transaction on-chain. Typically takes 10–30 minutes after network confirmation.</div></div>
+              </div>
+              <div class="ns-item">
+                <div class="ns-num dim">2</div>
+                <div><div class="ns-title">Onboarding Contact</div><div class="ns-desc">Our team contacts you via email and phone to confirm details and answer any questions.</div></div>
+              </div>
+              <div class="ns-item">
+                <div class="ns-num dim">3</div>
+                <div><div class="ns-title">MT5 Account Linking</div><div class="ns-desc">You share your MT5 investor password. We link our trading bridge — no withdrawal access, ever.</div></div>
+              </div>
+              <div class="ns-item" style="margin-bottom:0;">
+                <div class="ns-num grn">4</div>
+                <div><div class="ns-title" style="color:var(--green);">Trading Begins 🚀</div><div class="ns-desc">Our traders start working your account from the next session. Monthly statements to your inbox.</div></div>
+              </div>
+            </div>
+            <div class="suc-footer">
+              🔒 Encrypted submission &nbsp;•&nbsp; USDT TRC20 only &nbsp;•&nbsp; Check inbox + spam folder
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-row">
+        <div class="footer-logo-mark">📈</div>
+        <span class="footer-logo-name grad-gold">SmartTradeHQ</span>
+      </div>
+      <p class="footer-desc">Professional forex account management for serious investors. We trade — you profit. Transparent, risk-managed, consistent.</p>
+      <div class="socials">
+        <a href="#" class="soc" aria-label="Telegram">✈</a>
+        <a href="#" class="soc" aria-label="WhatsApp">💬</a>
+        <a href="#" class="soc" aria-label="Instagram">📸</a>
+        <a href="#" class="soc" aria-label="Twitter">𝕏</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Company</h4>
+      <ul class="f-links">
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#live">Live Feed</a></li>
+        <li><a href="#register">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Support</h4>
+      <ul class="f-links">
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Telegram</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Legal</h4>
+      <ul class="f-links">
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Risk Disclosure</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 SmartTradeHQ. All rights reserved.</div>
+    <div class="f-disclaimer"><strong>Risk Warning:</strong> Forex and CFD trading on margin carries high risk and may not suit all investors. You may lose some or all capital. Past performance is not indicative of future results. SmartTradeHQ is not a licensed financial advisor.</div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+   JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ══ NAVBAR ══ */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), {passive:true});
+document.getElementById('ham').addEventListener('click', () => document.getElementById('mob').classList.toggle('open'));
+function mc() { document.getElementById('mob').classList.remove('open'); }
+
+/* ══ REVEAL ══ */
+const revObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ══ STATS COUNTER ══ */
+function animNum(el) {
+  const target = parseFloat(el.dataset.target);
+  const suf = el.dataset.suffix || '';
+  const pre = el.dataset.prefix || '';
+  const dec = parseInt(el.dataset.dec || 0);
+  const dur = 2400, t0 = performance.now();
+  const go = now => {
+    const p = Math.min((now - t0) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 4);
+    el.textContent = pre + (dec ? (target * e).toFixed(dec) : Math.round(target * e)) + suf;
+    if (p < 1) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}
+const cntObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.stat-num').forEach(animNum); cntObs.unobserve(e.target); } });
+}, { threshold: 0.25 });
+const statsEl = document.getElementById('stats');
+if (statsEl) cntObs.observe(statsEl);
+
+/* ══ HOW IT WORKS LINE ══ */
+const stepsObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const g = document.getElementById('stepsGrid');
+      g.classList.add('lit');
+      g.querySelectorAll('.step-card').forEach((c, i) => setTimeout(() => c.classList.add('lit'), i * 220));
+      stepsObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const howEl = document.getElementById('how');
+if (howEl) stepsObs.observe(howEl);
+
+/* ══ THREE.JS — HERO 3D ══ */
+(function () {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x02000d, 0.018);
+
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 500);
+  camera.position.set(0, 0, 22);
+
+  function resize() {
+    const W = canvas.offsetWidth, H = canvas.offsetHeight;
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+  }
+
+  /* ─ Lights ─ */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+
+  const keyLight = new THREE.PointLight(0xf5a623, 6, 60);
+  keyLight.position.set(10, 8, 10);
+  scene.add(keyLight);
+
+  const blueLight = new THREE.PointLight(0x0ea5e9, 5, 60);
+  blueLight.position.set(-10, -6, 8);
+  scene.add(blueLight);
+
+  const rimLight = new THREE.PointLight(0xffffff, 2, 40);
+  rimLight.position.set(0, 15, -5);
+  scene.add(rimLight);
+
+  /* ─ Main Sphere ─ */
+  const sphereGeo = new THREE.SphereGeometry(5, 128, 128);
+  const sphereMat = new THREE.MeshStandardMaterial({
+    color: 0x0a0520,
+    metalness: 0.95,
+    roughness: 0.08,
+    envMapIntensity: 1.5,
+  });
+  const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+  scene.add(sphere);
+
+  /* ─ Outer wireframe shell ─ */
+  const wireGeo = new THREE.IcosahedronGeometry(6.2, 1);
+  const wireMat = new THREE.MeshBasicMaterial({
+    color: 0xf5a623,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.08,
+  });
+  const wire = new THREE.Mesh(wireGeo, wireMat);
+  scene.add(wire);
+
+  /* ─ Second wireframe (blue) ─ */
+  const wire2Geo = new THREE.OctahedronGeometry(7.5, 1);
+  const wire2Mat = new THREE.MeshBasicMaterial({
+    color: 0x0ea5e9,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.05,
+  });
+  const wire2 = new THREE.Mesh(wire2Geo, wire2Mat);
+  scene.add(wire2);
+
+  /* ─ Ring 1 (gold) ─ */
+  const ring1Geo = new THREE.TorusGeometry(7, 0.03, 16, 200);
+  const ring1Mat = new THREE.MeshBasicMaterial({ color: 0xf5a623, transparent: true, opacity: 0.55 });
+  const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+  ring1.rotation.x = Math.PI / 2.5;
+  scene.add(ring1);
+
+  /* ─ Ring 2 (blue) ─ */
+  const ring2Geo = new THREE.TorusGeometry(8.2, 0.02, 16, 200);
+  const ring2Mat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.35 });
+  const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+  ring2.rotation.x = Math.PI / 3.5;
+  ring2.rotation.z = 0.4;
+  scene.add(ring2);
+
+  /* ─ Ring 3 (thin white) ─ */
+  const ring3Geo = new THREE.TorusGeometry(5.8, 0.015, 16, 200);
+  const ring3Mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15 });
+  const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
+  ring3.rotation.y = 0.8;
+  ring3.rotation.z = Math.PI / 4;
+  scene.add(ring3);
+
+  /* ─ Orbital data nodes ─ */
+  const nodes = [];
+  const nodeData = [
+    { color: 0xf5a623, r: 9.5, speed: 0.6,  size: 0.18, phase: 0      },
+    { color: 0x0ea5e9, r: 11,  speed: -0.4, size: 0.14, phase: 2.1    },
+    { color: 0x34d399, r: 10,  speed: 0.8,  size: 0.12, phase: 4.2    },
+    { color: 0xf5a623, r: 12,  speed: -0.5, size: 0.10, phase: 1.0    },
+    { color: 0x0ea5e9, r: 8.5, speed: 1.0,  size: 0.16, phase: 3.5    },
+    { color: 0xffffff, r: 13,  speed: 0.3,  size: 0.08, phase: 5.0    },
+  ];
+  nodeData.forEach(d => {
+    const g = new THREE.SphereGeometry(d.size, 16, 16);
+    const m = new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0.9 });
+    const mesh = new THREE.Mesh(g, m);
+    // Glow halo
+    const haloG = new THREE.SphereGeometry(d.size * 3, 16, 16);
+    const haloM = new THREE.MeshBasicMaterial({ color: d.color, transparent: true, opacity: 0.06 });
+    const halo = new THREE.Mesh(haloG, haloM);
+    mesh.add(halo);
+    scene.add(mesh);
+    nodes.push({ mesh, ...d, angle: d.phase });
+  });
+
+  /* ─ Floating candlestick bars (mini) ─ */
+  const candleGroup = new THREE.Group();
+  scene.add(candleGroup);
+  const candleData = [];
+  let px = 0;
+  for (let i = 0; i < 12; i++) {
+    const bull = Math.random() > 0.42;
+    const bH = Math.random() * 0.8 + 0.15;
+    const col = bull ? 0x34d399 : 0xf87171;
+    const bg = new THREE.BoxGeometry(0.15, bH, 0.15);
+    const bm = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.7 });
+    const body = new THREE.Mesh(bg, bm);
+    const x = (i - 5.5) * 0.5;
+    const y = px + (Math.random() - 0.45) * 0.6;
+    body.position.set(x, y, -14);
+    candleGroup.add(body);
+    px = y;
+    candleData.push({ body });
+  }
+  candleGroup.position.y = -3;
+
+  /* ─ Star field ─ */
+  const starGeo = new THREE.BufferGeometry();
+  const starCount = 1500;
+  const starPos = new Float32Array(starCount * 3);
+  const starCol = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 80 + Math.random() * 120;
+    starPos[i*3]   = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    starPos[i*3+2] = r * Math.cos(phi);
+    const t = Math.random();
+    if (t < 0.3) { starCol[i*3]=0.96; starCol[i*3+1]=0.65; starCol[i*3+2]=0.14; }
+    else if (t < 0.6) { starCol[i*3]=0.06; starCol[i*3+1]=0.65; starCol[i*3+2]=0.91; }
+    else { starCol[i*3]=0.94; starCol[i*3+1]=0.95; starCol[i*3+2]=1.0; }
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+  const starMat = new THREE.PointsMaterial({ size: 0.25, vertexColors: true, transparent: true, opacity: 0.85 });
+  scene.add(new THREE.Points(starGeo, starMat));
+
+  /* ─ Nebula dust clouds ─ */
+  const dustGeo = new THREE.BufferGeometry();
+  const dustCount = 400;
+  const dustPos = new Float32Array(dustCount * 3);
+  const dustCol = new Float32Array(dustCount * 3);
+  for (let i = 0; i < dustCount; i++) {
+    dustPos[i*3]   = (Math.random() - 0.5) * 80;
+    dustPos[i*3+1] = (Math.random() - 0.5) * 40;
+    dustPos[i*3+2] = (Math.random() - 0.5) * 80;
+    const t = Math.random();
+    if (t < 0.5) { dustCol[i*3]=0.96; dustCol[i*3+1]=0.65; dustCol[i*3+2]=0.14; }
+    else { dustCol[i*3]=0.06; dustCol[i*3+1]=0.65; dustCol[i*3+2]=0.91; }
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
+  const dustMat = new THREE.PointsMaterial({ size: 0.6, vertexColors: true, transparent: true, opacity: 0.12 });
+  scene.add(new THREE.Points(dustGeo, dustMat));
+
+  /* ─ Animate ─ */
+  let t = 0;
+  let scrollY2 = 0;
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('scroll', () => scrollY2 = window.scrollY, { passive: true });
+  window.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / innerWidth  - 0.5) * 2;
+    mouseY = (e.clientY / innerHeight - 0.5) * 2;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.005;
+
+    const heroH = document.getElementById('hero').offsetHeight;
+    const sf = Math.min(scrollY2 / (heroH || 1), 1);
+
+    // Sphere slow rotate + mouse lean
+    sphere.rotation.y = t * 0.08 + mouseX * 0.08;
+    sphere.rotation.x = mouseY * 0.05 - sf * 0.3;
+
+    // Wireframes
+    wire.rotation.y  = t * 0.12;
+    wire.rotation.x  = t * 0.06;
+    wire2.rotation.y = -t * 0.09;
+    wire2.rotation.z =  t * 0.05;
+
+    // Rings
+    ring1.rotation.z = t * 0.2;
+    ring2.rotation.z = -t * 0.15;
+    ring3.rotation.y = t * 0.25;
+
+    // Orbital nodes
+    nodes.forEach(n => {
+      n.angle += n.speed * 0.005;
+      n.mesh.position.x = Math.cos(n.angle) * n.r;
+      n.mesh.position.y = Math.sin(n.angle * 0.7) * (n.r * 0.3);
+      n.mesh.position.z = Math.sin(n.angle) * n.r * 0.5;
+    });
+
+    // Candlesticks drift
+    candleGroup.rotation.y = t * 0.15 + mouseX * 0.05;
+    candleGroup.position.y = -3 + Math.sin(t * 0.4) * 0.3;
+    candleData.forEach(({ body }, i) => {
+      body.material.opacity = 0.4 + Math.abs(Math.sin(t + i * 0.5)) * 0.4;
+    });
+
+    // Key light orbit
+    keyLight.position.x = Math.sin(t * 0.5) * 14;
+    keyLight.position.z = Math.cos(t * 0.5) * 14;
+    blueLight.position.x = Math.cos(t * 0.4) * 12;
+    blueLight.position.z = Math.sin(t * 0.4) * 12;
+
+    // Camera scroll dolly
+    camera.position.z = 22 - sf * 6;
+    camera.position.y = mouseY * 0.8;
+    camera.lookAt(mouseX * 0.5, mouseY * 0.3, 0);
+
+    // Glow pulse on gold ring
+    ring1Mat.opacity = 0.4 + Math.sin(t * 1.5) * 0.2;
+    ring2Mat.opacity = 0.25 + Math.sin(t * 1.2 + 1) * 0.15;
+
+    renderer.render(scene, camera);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  animate();
+})();
+
+/* ══ LIVE TRADE FEED ══ */
+(function () {
+  const pairs    = ['NAS100','XAUUSD','EURUSD','GBPUSD','GBPJPY','US30','USDJPY','USDCAD'];
+  const entries  = { NAS100:[17820,17960], XAUUSD:[2290,2340], EURUSD:[1.076,1.092], GBPUSD:[1.255,1.278], GBPJPY:[193,200], US30:[38200,38900], USDJPY:[153,157], USDCAD:[1.355,1.375] };
+  const lots     = [0.01,0.02,0.05,0.10,0.20,0.50,1.00];
+  const traders  = ['David O.','Emeka A.','David O.','Emeka A.'];
+  let wins = 0, losses = 0, pnl = 0, openCount = 0;
+  const MAX_ROWS = 18;
+  const body = document.getElementById('feedBody');
+  const allTrades = [];
+
+  function rnd(a, b) { return +(Math.random() * (b - a) + a).toFixed(5); }
+  function fmt(n, dec) { return n.toFixed(dec); }
+  function nowStr() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+  }
+  function pips(pair, diff) {
+    if (pair === 'XAUUSD') return +(diff * 10).toFixed(1);
+    if (pair === 'NAS100' || pair === 'US30') return +(diff * 10).toFixed(1);
+    if (pair.includes('JPY')) return +(diff * 100).toFixed(1);
+    return +(diff * 10000).toFixed(1);
+  }
+  function makeTrade(isOpen) {
+    const pair = pairs[Math.floor(Math.random() * pairs.length)];
+    const [lo, hi] = entries[pair];
+    const entry = rnd(lo, hi);
+    const bull  = Math.random() > 0.44;
+    const lot   = lots[Math.floor(Math.random() * lots.length)];
+    const slDiff = (hi - lo) * (0.003 + Math.random() * 0.005);
+    const tpDiff = slDiff * (1.5 + Math.random());
+    const sl = bull ? +(entry - slDiff).toFixed(5) : +(entry + slDiff).toFixed(5);
+    const tp = bull ? +(entry + tpDiff).toFixed(5) : +(entry - tpDiff).toFixed(5);
+    let profit = 0, status = 'open';
+    if (!isOpen) {
+      const won = Math.random() > 0.42;
+      const diff = (hi - lo) * (won ? (0.002 + Math.random() * 0.006) : -(0.001 + Math.random() * 0.004));
+      profit = +(diff * lot * (pair.includes('JPY') ? 1000 : pair === 'XAUUSD' ? 100 : pair === 'NAS100' || pair === 'US30' ? 1 : 10000) * (bull ? 1 : -1)).toFixed(2);
+      status = 'closed';
+      if (profit > 0) { wins++; pnl += profit; }
+      else { losses++; pnl += profit; }
+    } else {
+      openCount++;
+      profit = +((Math.random() - 0.4) * 80).toFixed(2);
+    }
+    return { pair, bull, entry, lot, sl, tp, profit, status, time: nowStr(), trader: traders[Math.floor(Math.random() * traders.length)] };
+  }
+
+  function renderRow(t, prepend) {
+    const row = document.createElement('div');
+    row.className = `feed-row ${t.status}`;
+    const decimalsByPair = { NAS100:1, US30:1, XAUUSD:2, EURUSD:5, GBPUSD:5, GBPJPY:3, USDJPY:3, USDCAD:5 };
+    const dec = decimalsByPair[t.pair] || 5;
+    const profColor = t.profit >= 0 ? 'pos' : 'neg';
+    const profSign  = t.profit >= 0 ? '+' : '';
+    row.innerHTML = `
+      <span class="feed-pair" style="color:${t.bull?'var(--green)':'var(--red)'}">${t.pair}</span>
+      <span><span class="feed-dir ${t.bull?'buy':'sell'}">${t.bull?'▲ BUY':'▼ SELL'}</span></span>
+      <span style="font-family:'Courier New',monospace;font-size:0.75rem;color:var(--muted2);">${fmt(t.entry, dec)}</span>
+      <span style="color:var(--muted2);font-size:0.78rem;">${t.lot.toFixed(2)}</span>
+      <span style="font-size:0.72rem;color:var(--muted);">${fmt(t.sl,dec)} / ${fmt(t.tp,dec)}</span>
+      <span class="feed-profit ${profColor}">${t.status==='open'?'<span style="color:var(--gold);font-size:0.7rem;">LIVE</span>':profSign+'$'+Math.abs(t.profit).toFixed(2)}</span>
+      <span class="feed-status ${t.status}"><span class="feed-status-dot"></span>${t.status==='open'?'Open':'Closed'} · ${t.time}</span>
+    `;
+    if (prepend && body.firstChild) body.insertBefore(row, body.firstChild);
+    else body.appendChild(row);
+    // Keep max rows
+    while (body.children.length > MAX_ROWS) body.removeChild(body.lastChild);
+  }
+
+  function updateStats() {
+    document.getElementById('sessionPnl').textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
+    document.getElementById('sessionPnl').className = 'fs-val ' + (pnl >= 0 ? 'g' : '');
+    document.getElementById('winLoss').textContent   = `${wins}W / ${losses}L`;
+    document.getElementById('openPos').textContent   = `${openCount} Active`;
+  }
+
+  // Seed initial rows
+  for (let i = 0; i < 12; i++) {
+    const t = makeTrade(i < 3);
+    allTrades.push(t);
+    renderRow(t, false);
+  }
+  updateStats();
+
+  // Live stream new trades
+  function addTrade() {
+    if (document.hidden) return;
+    const t = makeTrade(Math.random() > 0.7);
+    renderRow(t, true);
+    updateStats();
+  }
+  setInterval(addTrade, 2800);
+  setInterval(() => {
+    // Randomly close an open trade
+    const openRows = [...body.querySelectorAll('.open')];
+    if (openRows.length && Math.random() > 0.5) {
+      const row = openRows[Math.floor(Math.random() * openRows.length)];
+      const won = Math.random() > 0.42;
+      const profit = won ? +(40 + Math.random() * 200).toFixed(2) : -(20 + Math.random() * 100).toFixed(2);
+      row.className = 'feed-row closed';
+      const profitEl = row.children[5];
+      profitEl.className = `feed-profit ${profit >= 0 ? 'pos' : 'neg'}`;
+      profitEl.textContent = (profit >= 0 ? '+' : '') + '$' + Math.abs(profit).toFixed(2);
+      const statusEl = row.children[6];
+      statusEl.innerHTML = `<span class="feed-status-dot" style="background:var(--muted)"></span>Closed · ${nowStr()}`;
+      if (profit > 0) { wins++; pnl += profit; }
+      else { losses++; pnl += profit; }
+      openCount = Math.max(0, openCount - 1);
+      updateStats();
+    }
+  }, 5500);
+})();
+
+/* ══ MULTI-STEP FORM ══ */
+let cStep = 1;
+
+function gotoStep(n) {
+  const err = document.getElementById('fErr');
+  err.style.display = 'none';
+  if (n > cStep && !validate(cStep)) return;
+
+  document.getElementById('fs' + cStep).classList.remove('on');
+  document.getElementById('fs' + n).classList.add('on');
+
+  for (let i = 1; i <= 3; i++) {
+    const si = document.getElementById('si' + i);
+    si.classList.remove('active', 'done');
+    const c = si.querySelector('.si-circle');
+    if (i < n)      { si.classList.add('done');   c.textContent = '✓'; }
+    else if (i === n){ si.classList.add('active'); c.textContent = i; }
+    else              { c.textContent = i; }
+  }
+  document.getElementById('sc1').classList.toggle('done', n > 1);
+  document.getElementById('sc2').classList.toggle('done', n > 2);
+
+  if (n === 3) buildReview();
+  cStep = n;
+}
+
+function validate(s) {
+  const err = document.getElementById('fErr');
+  if (s === 1) {
+    const fs = ['fName','fEmail','fPhone','fMt5','fCountry','fSize'];
+    for (const f of fs) {
+      if (!document.getElementById(f).value.trim()) {
+        err.textContent = 'Please complete all fields before continuing.';
+        err.style.display = 'block';
+        document.getElementById(f).focus();
+        return false;
+      }
+    }
+    if (!/\S+@\S+\.\S+/.test(document.getElementById('fEmail').value)) {
+      err.textContent = 'Please enter a valid email address.';
+      err.style.display = 'block';
+      return false;
+    }
+  }
+  if (s === 2) {
+    if (!document.getElementById('fTx').value.trim()) {
+      err.textContent = 'Please paste your TRC20 transaction hash.';
+      err.style.display = 'block';
+      return false;
+    }
+    if (!document.getElementById('fDate').value) {
+      err.textContent = 'Please enter the date of your payment.';
+      err.style.display = 'block';
+      return false;
+    }
+  }
+  return true;
+}
+
+function buildReview() {
+  const rows = [
+    ['Full Name',      document.getElementById('fName').value],
+    ['Email',          document.getElementById('fEmail').value],
+    ['Phone',          document.getElementById('fPhone').value],
+    ['MT5 Account #',  document.getElementById('fMt5').value],
+    ['Country',        document.getElementById('fCountry').value],
+    ['Account Size',   document.getElementById('fSize').value],
+    ['Payment',        '$400 USDT (TRC20)'],
+    ['TxID',           document.getElementById('fTx').value.slice(0,28) + '…'],
+    ['Payment Date',   document.getElementById('fDate').value],
+  ];
+  document.getElementById('revContent').innerHTML =
+    rows.map(([k,v]) => `<div class="rev-row"><span class="rev-k">${k}</span><span class="rev-v">${v||'—'}</span></div>`).join('');
+}
+
+async function submitForm() {
+  if (!validate(3)) return;
+  const btn = document.getElementById('subBtn');
+  btn.disabled = true; btn.textContent = '⏳ Submitting…';
+  const payload = {
+    access_key: 'fc88a5e5-a411-46e4-9f87-3525a39bcf63',
+    subject:    'New SmartTradeHQ Registration',
+    from_name:  document.getElementById('fName').value,
+    name:       document.getElementById('fName').value,
+    email:      document.getElementById('fEmail').value,
+    phone:      document.getElementById('fPhone').value,
+    mt5_account:document.getElementById('fMt5').value,
+    country:    document.getElementById('fCountry').value,
+    account_size:document.getElementById('fSize').value,
+    tx_hash:    document.getElementById('fTx').value,
+    payment_date:document.getElementById('fDate').value,
+    message:    `Registration: ${document.getElementById('fName').value} | MT5: ${document.getElementById('fMt5').value} | TxHash: ${document.getElementById('fTx').value}`,
+  };
+  try {
+    const res  = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('fs3').classList.remove('on');
+      document.getElementById('sucWrap').classList.add('show');
+      document.querySelectorAll('.si-circle').forEach(c => c.textContent = '✓');
+      document.querySelectorAll('.si-item').forEach(i => i.classList.add('done'));
+      document.querySelectorAll('.si-connector').forEach(c => c.classList.add('done'));
+    } else throw new Error(data.message || 'fail');
+  } catch {
+    const err = document.getElementById('fErr');
+    err.textContent = 'Submission failed. Please try again or contact us directly.';
+    err.style.display = 'block';
+    btn.disabled = false; btn.textContent = '🚀 Submit Application';
+  }
+}
+
+function cpyWallet() {
+  navigator.clipboard.writeText(document.getElementById('wAddr').textContent.trim()).then(() => {
+    const b = document.getElementById('cpyBtn');
+    b.textContent = '✓ Copied!'; b.classList.add('ok');
+    setTimeout(() => { b.textContent = '📋 Copy'; b.classList.remove('ok'); }, 2500);
+  });
+}
+
+/* ── initial above-fold reveal + resize ── */
+window.addEventListener('load', () => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+  });
+  window.dispatchEvent(new Event('resize'));
+});
+</script>
+</body>
+</html>
